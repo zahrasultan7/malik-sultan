@@ -1,0 +1,323 @@
+<title>دعوة عقد قران</title>
+<meta name="claude:search" content="دعوة عقد قران رقمية بتصميم كحلي وذهبي مع زخارف إسلامية. يظهر غلاف مغلق يضغط عليه الضيف فتنفتح الدعوة وفيها الآية والاسم والتاريخ الهجري والميلادي والمكان وعدّ تنازلي وأزرار للخريطة والتقويم. تشبه بطاقات الأفراح وعقود القران العُمانية.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+/* Layout concept: a sealed navy cover with a turning gold mandala; tapping it opens a framed invitation that mirrors the printed card. One committed dark look, so it is single-theme by choice. */
+:root{
+  --bg:#071230;
+  --bg-2:#0d2352;
+  --bg-3:#15337a;
+  --gold:#d6ad57;
+  --gold-hi:#f3dc92;
+  --gold-lo:#9b7b35;
+  --ink:#f5edd8;
+  --ink-soft:#c9bc98;
+  --ink-on-gold:#1b1405;
+  --f-display:'Aref Ruqaa','Amiri','Noto Naskh Arabic',serif;
+  --f-body:'Amiri','Noto Naskh Arabic',serif;
+  --f-quran:'Amiri Quran','Amiri','Noto Naskh Arabic',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(120% 70% at 50% 0%,var(--bg-3) 0%,var(--bg-2) 38%,var(--bg) 78%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:18px;
+  line-height:1.8;
+  min-height:100svh;
+}
+.app{min-height:100svh}
+p,h1,h2{margin:0}
+.gold{
+  color:var(--gold-hi);
+  background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 55%,var(--gold-lo) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(214,173,87,.16),0 10px 40px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 14px rgba(214,173,87,.05),0 10px 44px rgba(0,0,0,.5)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes coverOut{to{opacity:0;transform:scale(1.12);filter:blur(5px)}}
+
+/* ---------- Cover ---------- */
+.cover{min-height:100svh;position:relative;overflow:hidden}
+.cover-btn{
+  appearance:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;
+  width:100%;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(1.4rem,5vh,2.6rem);
+  padding-block:2rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent;
+}
+.cover-btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-10px}
+.cover-head{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.cover-top{font-family:var(--f-display);font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.3}
+.cover-sub{color:var(--ink-soft);font-size:1.1rem}
+.medal{position:relative;width:min(78vw,340px);aspect-ratio:1;display:grid;place-items:center}
+.medal svg{position:absolute;inset:0;width:100%;height:100%;color:var(--gold);animation:spin 90s linear infinite}
+.seal{
+  position:relative;width:34%;aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 35% 30%,var(--gold-hi),var(--gold) 55%,var(--gold-lo));
+  color:var(--ink-on-gold);
+  font-family:var(--f-display);font-weight:700;line-height:1.15;
+  font-size:clamp(1.05rem,4.8vw,1.6rem);
+  animation:pulse 2.8s ease-in-out infinite;
+}
+.cover-hint{
+  border:1px solid var(--gold-lo);border-radius:999px;
+  padding:.35rem 1.5rem;color:var(--gold-hi);font-size:1.1rem;
+}
+.cover.opening{animation:coverOut .8s cubic-bezier(.5,0,.2,1) forwards;pointer-events:none}
+.cover.opening .medal svg{animation-duration:5s}
+
+/* ---------- Invitation ---------- */
+.invite{
+  padding-block:clamp(14px,4vw,28px) 2.5rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.sheet{max-width:560px;margin-inline:auto}
+.frame{
+  position:relative;overflow:hidden;text-align:center;
+  background:var(--bg);
+  border:1px solid var(--gold-lo);
+  box-shadow:inset 0 0 0 7px var(--bg),inset 0 0 0 8px rgba(214,173,87,.4),0 18px 50px rgba(0,0,0,.35);
+  padding:clamp(2.4rem,9vw,3.6rem) clamp(1.4rem,6vw,2.6rem) clamp(2.4rem,8vw,3.2rem);
+}
+.wm{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;color:var(--gold);opacity:.05;pointer-events:none;animation:spin 240s linear infinite}
+.corner{position:absolute;width:60px;height:60px;color:var(--gold);pointer-events:none}
+.c-tl{top:14px;left:14px}
+.c-tr{top:14px;right:14px;transform:scaleX(-1)}
+.c-br{bottom:14px;right:14px;transform:scale(-1,-1)}
+.c-bl{bottom:14px;left:14px;transform:scaleY(-1)}
+.content{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.15rem}
+.crest{width:clamp(92px,28vw,124px);height:auto;aspect-ratio:1;color:var(--gold);display:block}
+.title{font-family:var(--f-display);font-weight:700;font-size:clamp(2.3rem,10.5vw,3.3rem);line-height:1.35;text-wrap:balance}
+.verse{font-family:var(--f-quran);font-size:clamp(1.15rem,4.8vw,1.45rem);line-height:2.1;color:var(--gold-hi);text-wrap:balance;max-width:30em}
+.host,.lead{font-weight:700;font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.9;text-wrap:balance}
+.host{max-width:24em}
+.groom{font-family:var(--f-display);font-weight:700;font-size:clamp(1.7rem,7.4vw,2.5rem);line-height:1.55;text-wrap:balance}
+.divider{width:200px;height:14px;color:var(--gold);display:block}
+.when,.where{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.when .day{font-weight:700;font-size:clamp(1.2rem,5.2vw,1.55rem)}
+.when .greg{color:var(--ink-soft);font-size:clamp(1.05rem,4.4vw,1.25rem)}
+.count{
+  margin-top:.6rem;border:1px solid var(--gold-lo);border-radius:999px;
+  padding:.1rem 1.1rem;color:var(--gold-hi);font-size:1rem;
+}
+.where p{font-size:clamp(1.02rem,4.3vw,1.2rem);line-height:2;text-wrap:balance;max-width:26em}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;width:100%}
+.btn{
+  flex:1 1 150px;max-width:240px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;
+  font-family:var(--f-body);font-weight:700;font-size:1.05rem;line-height:1.5;
+  border:1px solid var(--gold);
+}
+.btn-solid{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--ink-on-gold)}
+.btn-line{background:transparent;color:var(--gold-hi)}
+.btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+.closing{font-family:var(--f-display);font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.6}
+
+.r{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 120ms)}
+@media (prefers-reduced-motion:reduce){
+  .r,.cover.opening,.medal svg,.wm,.seal{animation:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="petal" d="M100 100C85 74 87 42 100 10C113 42 115 74 100 100Z"/>
+    <path id="petal-s" d="M100 100C92 84 93 66 100 46C107 66 108 84 100 100Z"/>
+    <circle id="dot" cx="100" cy="4" r="2"/>
+
+    <symbol id="mandala" viewBox="0 0 200 200">
+      <g stroke="currentColor" stroke-width="1" fill="none">
+        <circle cx="100" cy="100" r="97" opacity=".55"/>
+        <circle cx="100" cy="100" r="30"/>
+        <circle cx="100" cy="100" r="12" fill="currentColor" fill-opacity=".35"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity=".16">
+        <use href="#petal"/>
+        <use href="#petal" transform="rotate(22.5 100 100)"/>
+        <use href="#petal" transform="rotate(45 100 100)"/>
+        <use href="#petal" transform="rotate(67.5 100 100)"/>
+        <use href="#petal" transform="rotate(90 100 100)"/>
+        <use href="#petal" transform="rotate(112.5 100 100)"/>
+        <use href="#petal" transform="rotate(135 100 100)"/>
+        <use href="#petal" transform="rotate(157.5 100 100)"/>
+        <use href="#petal" transform="rotate(180 100 100)"/>
+        <use href="#petal" transform="rotate(202.5 100 100)"/>
+        <use href="#petal" transform="rotate(225 100 100)"/>
+        <use href="#petal" transform="rotate(247.5 100 100)"/>
+        <use href="#petal" transform="rotate(270 100 100)"/>
+        <use href="#petal" transform="rotate(292.5 100 100)"/>
+        <use href="#petal" transform="rotate(315 100 100)"/>
+        <use href="#petal" transform="rotate(337.5 100 100)"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity=".38">
+        <use href="#petal-s" transform="rotate(11.25 100 100)"/>
+        <use href="#petal-s" transform="rotate(33.75 100 100)"/>
+        <use href="#petal-s" transform="rotate(56.25 100 100)"/>
+        <use href="#petal-s" transform="rotate(78.75 100 100)"/>
+        <use href="#petal-s" transform="rotate(101.25 100 100)"/>
+        <use href="#petal-s" transform="rotate(123.75 100 100)"/>
+        <use href="#petal-s" transform="rotate(146.25 100 100)"/>
+        <use href="#petal-s" transform="rotate(168.75 100 100)"/>
+        <use href="#petal-s" transform="rotate(191.25 100 100)"/>
+        <use href="#petal-s" transform="rotate(213.75 100 100)"/>
+        <use href="#petal-s" transform="rotate(236.25 100 100)"/>
+        <use href="#petal-s" transform="rotate(258.75 100 100)"/>
+        <use href="#petal-s" transform="rotate(281.25 100 100)"/>
+        <use href="#petal-s" transform="rotate(303.75 100 100)"/>
+        <use href="#petal-s" transform="rotate(326.25 100 100)"/>
+        <use href="#petal-s" transform="rotate(348.75 100 100)"/>
+      </g>
+      <g fill="currentColor">
+        <use href="#dot"/>
+        <use href="#dot" transform="rotate(22.5 100 100)"/>
+        <use href="#dot" transform="rotate(45 100 100)"/>
+        <use href="#dot" transform="rotate(67.5 100 100)"/>
+        <use href="#dot" transform="rotate(90 100 100)"/>
+        <use href="#dot" transform="rotate(112.5 100 100)"/>
+        <use href="#dot" transform="rotate(135 100 100)"/>
+        <use href="#dot" transform="rotate(157.5 100 100)"/>
+        <use href="#dot" transform="rotate(180 100 100)"/>
+        <use href="#dot" transform="rotate(202.5 100 100)"/>
+        <use href="#dot" transform="rotate(225 100 100)"/>
+        <use href="#dot" transform="rotate(247.5 100 100)"/>
+        <use href="#dot" transform="rotate(270 100 100)"/>
+        <use href="#dot" transform="rotate(292.5 100 100)"/>
+        <use href="#dot" transform="rotate(315 100 100)"/>
+        <use href="#dot" transform="rotate(337.5 100 100)"/>
+      </g>
+    </symbol>
+
+    <symbol id="corner" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+        <path d="M2 62V26C2 12 12 2 26 2H62"/>
+        <path d="M11 62V30C11 19 19 11 30 11H62" opacity=".55"/>
+        <path d="M19 47C19 31 31 19 47 19" opacity=".85"/>
+      </g>
+      <path d="M7 2L12 7L7 12L2 7Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="divider" viewBox="0 0 240 16">
+      <path d="M0 8H98M142 8H240" stroke="currentColor" stroke-width="1" fill="none"/>
+      <path d="M120 1l7 7-7 7-7-7z" fill="currentColor"/>
+      <circle cx="104" cy="8" r="2" fill="currentColor"/>
+      <circle cx="136" cy="8" r="2" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app" dir="rtl" lang="ar">
+
+  <section id="cover" class="cover">
+    <button id="openBtn" class="cover-btn" type="button" aria-label="افتح الدعوة">
+      <span class="cover-head">
+        <span class="cover-top gold">دعوة خاصة</span>
+        <span class="cover-sub">لحضور عقد قران</span>
+      </span>
+      <span class="medal" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><use href="#mandala"/></svg>
+        <span class="seal">عقد<br>قران</span>
+      </span>
+      <span class="cover-hint">اضغط لفتح الدعوة</span>
+    </button>
+  </section>
+
+  <main id="invite" class="invite" hidden>
+    <article class="sheet">
+      <div class="frame">
+        <svg class="wm" viewBox="0 0 200 200" aria-hidden="true"><use href="#mandala"/></svg>
+        <svg class="corner c-tl" viewBox="0 0 64 64" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner c-tr" viewBox="0 0 64 64" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner c-br" viewBox="0 0 64 64" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner c-bl" viewBox="0 0 64 64" aria-hidden="true"><use href="#corner"/></svg>
+
+        <div class="content">
+          <svg class="crest r" style="--i:0" viewBox="0 0 200 200" aria-hidden="true"><use href="#mandala"/></svg>
+
+          <h1 class="title gold r" style="--i:1">دعوة عقد قران</h1>
+
+          <p class="verse r" style="--i:2">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+
+          <p class="host r" style="--i:3">يتشرف أبناء الفقيد / محمد بن سعيد بن محمد السيابي (الوردي)</p>
+          <p class="lead r" style="--i:4">بدعوتكم لحضور عقد قران نجلهم</p>
+
+          <h2 class="groom gold r" style="--i:5">ملك بن سلطان بن محمد بن سعيد السيابي</h2>
+
+          <svg class="divider r" style="--i:6" viewBox="0 0 240 16" aria-hidden="true"><use href="#divider"/></svg>
+
+          <div class="when r" style="--i:7">
+            <p class="day">يوم الخميس ٢٨ رجب ١٤٤٨ هـ</p>
+            <p class="greg">الموافق ٧ / ١ / ٢٠٢٧ م</p>
+            <p class="count" id="count" hidden></p>
+          </div>
+
+          <div class="where r" style="--i:8">
+            <p>بالمجلس الجامع (بجانب كاتب العدل - مقابل جامع الشراة بسمائل)</p>
+            <p>وذلك بعد صلاة العشاء، مع تناول وجبة العشاء</p>
+          </div>
+
+          <div class="actions r" style="--i:9">
+            <a id="mapLink" class="btn btn-solid" href="https://www.google.com/maps" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              الموقع على الخريطة
+            </a>          </div>
+
+          <p class="closing gold r" style="--i:10">وبحضوركم تكتمل أفراحنا</p>
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cover = document.getElementById('cover');
+  var invite = document.getElementById('invite');
+  var btn = document.getElementById('openBtn');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show() {
+    cover.hidden = true;
+    invite.hidden = false;
+    window.scrollTo(0, 0);
+  }
+  btn.addEventListener('click', function () {
+    if (reduce) { show(); return; }
+    cover.classList.add('opening');
+    setTimeout(show, 780);
+  });
+
+  // Map and calendar links
+  var place = 'جامع الشراة سمائل';
+  document.getElementById('mapLink').href =
+    'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
+
+  // Countdown to 7 Jan 2027 (Oman time)
+  var el = document.getElementById('count');
+  var target = new Date('2027-01-07T00:00:00+04:00').getTime();
+  var days = Math.ceil((target - Date.now()) / 86400000);
+  var fmt;
+  try { fmt = new Intl.NumberFormat('ar-EG'); } catch (e) { fmt = { format: String }; }
+  var text = '';
+  if (days > 10) text = 'باقي ' + fmt.format(days) + ' يومًا';
+  else if (days >= 3) text = 'باقي ' + fmt.format(days) + ' أيام';
+  else if (days === 2) text = 'باقي يومان';
+  else if (days === 1) text = 'باقي يوم واحد';
+  else if (days === 0) text = 'الموعد اليوم';
+  if (text) { el.textContent = text; el.hidden = false; }
+})();
+</script>
